@@ -1,4 +1,4 @@
-"""Generate Chapter 9 (topluluk ogrenmesi / ensemble learning) data and fixture.
+"""Generate Chapter 10 (topluluk ogrenmesi / ensemble learning) data and fixture.
 
 Run:   python scripts/make_topluluk_data.py
 Check: python scripts/make_topluluk_data.py --check   (writes nothing; exit 1 on drift)

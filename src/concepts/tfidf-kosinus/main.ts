@@ -8,7 +8,7 @@ import { mountTfidfScene } from './scene';
 
 const tfidfKosinusPage: ConceptPage<TfidfParams> = {
   title: 'TF-IDF ve kosinüs benzerliği',
-  chapter: 'Bölüm 12 · Metin madenciliğine giriş',
+  chapter: 'Bölüm 13 · Metin madenciliğine giriş',
   scenario: tfidfKosinusScenario,
   mountScene: mountTfidfScene,
   mountParams: mountTfidfParams,

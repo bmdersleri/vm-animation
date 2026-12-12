@@ -53,7 +53,7 @@ test('the chapter 2 cards open their pages and walk every Ders step', async ({ p
   }
 });
 
-test('the chapter 8 cards open their pages', async ({ page }) => {
+test('the chapter 9 cards open their pages', async ({ page }) => {
   const pages = [
     { href: 'birliktelik-olculeri/', steps: 10, scene: 'table.bk-table, .bk-list' },
     { href: 'apriori/', steps: 11, scene: '.ap-lattice' },
@@ -67,7 +67,7 @@ test('the chapter 8 cards open their pages', async ({ page }) => {
   }
 });
 
-test('the chapter 9 cards open their pages', async ({ page }) => {
+test('the chapter 10 cards open their pages', async ({ page }) => {
   const pages = [
     { href: 'bagging/', steps: 10, scene: 'svg.bagging-plot' },
     { href: 'random-forest/', steps: 10, scene: 'svg.rf-plot' },
@@ -93,7 +93,7 @@ test('both pages link a favicon that loads', async ({ page, request }) => {
   }
 });
 
-test('the chapter 1 and 14 cards open their pages', async ({ page }) => {
+test('the chapter 1 and 15 cards open their pages', async ({ page }) => {
   const pages = [
     { href: 'crisp-dm/', steps: 10, scene: '.crisp-stage g.flow-node' },
     { href: 'model-kaymasi/', steps: 10, scene: '.kayma-stage svg.timeline' },

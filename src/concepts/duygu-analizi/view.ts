@@ -477,7 +477,7 @@ function codeView(id: string, p: SentimentParams): SentimentView {
       exam: EXAM_NOTE,
       links: [
         { href: '../tfidf-kosinus/', text: 'TF-IDF ve kosinüs benzerliği' },
-        { href: '../smote-sizinti/', text: 'Bölüm 11: SMOTE sızıntısı ve PR-AUC' },
+        { href: '../smote-sizinti/', text: 'Bölüm 12: SMOTE sızıntısı ve PR-AUC' },
       ],
     },
   };
@@ -521,7 +521,7 @@ function resultView(id: string, p: SentimentParams): SentimentView {
         rows,
         note: `Test ${k4.testIdx.length} yorum, doğruluk ${f2(k4.accuracy)}: ${k4.testIdx.length} yorumla ölçülen başarı ölçüm değildir.`,
       },
-      link: { href: '../dengesiz-veri/', text: 'Bölüm 11: dengesiz veri' },
+      link: { href: '../dengesiz-veri/', text: 'Bölüm 12: dengesiz veri' },
     },
   };
 }

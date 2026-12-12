@@ -7,7 +7,7 @@ import { mountAprioriScene } from './scene';
 
 export const aprioriPage: ConceptPage<AprioriParams> = {
   title: 'Apriori ve FP-Growth',
-  chapter: 'Bölüm 8 · Birliktelik Kuralı Madenciliği',
+  chapter: 'Bölüm 9 · Birliktelik Kuralı Madenciliği',
   scenario: aprioriScenario,
   mountScene: mountAprioriScene,
   mountParams: mountAprioriParams,

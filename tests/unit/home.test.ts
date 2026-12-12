@@ -16,7 +16,7 @@ describe('home page', () => {
     expect(concepts.length).toBe(32);
   });
 
-  it('only hazir cards are links: the chapter 1 page, the four chapter 2 pages, iqr-aykiri/, olcekleme/, pca/, ozellik-secimi/, karar-agaci/, knn/, naive-bayes/, the three chapter 6 pages and the four chapter 7 pages and the two chapter 8 pages and the two chapter 9 pages and the two chapter 10 pages and the two chapter 11 pages and the two chapter 12 pages and the two chapter 13 pages and the chapter 14 page', () => {
+  it('only hazir cards are links: the chapter 1 page, the four chapter 2 pages, iqr-aykiri/, olcekleme/, pca/, ozellik-secimi/, karar-agaci/, knn/, naive-bayes/, the three chapter 6 pages and the four chapter 8 pages and the two chapter 9 pages and the two chapter 10 pages and the two chapter 11 pages and the two chapter 12 pages and the two chapter 13 pages and the two chapter 14 pages and the chapter 15 page', () => {
     const root = render();
     const links = [...root.querySelectorAll<HTMLAnchorElement>('a.card')];
     expect(links.length).toBe(32);
@@ -55,7 +55,8 @@ describe('home page', () => {
     expect(heads[1]).toBe('Bölüm 2 · Keşifçi Veri Analizi (EDA) ve İstatistiksel Görselleştirme');
     expect(heads[4]).toBe('Bölüm 5 · Sınıflandırmaya Giriş: Karar Ağaçları, k-NN ve Naive Bayes');
     const nums = heads.map((h) => Number(/Bölüm (\d+)/.exec(h!)![1]));
-    expect(nums).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    // Chapter 7 (Regresyon Analizi) has no page yet, so it renders no section; the regression page adds it.
+    expect(nums).toEqual([1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]);
     const sec2 = [...root.querySelectorAll('section')][1];
     expect([...sec2.querySelectorAll('h3')].map((h) => h.textContent)).toEqual([
       'Dağılım, ortalama–medyan ve çarpıklık',

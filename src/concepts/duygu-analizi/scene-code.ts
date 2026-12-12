@@ -43,7 +43,7 @@ export const FIXED_CODE: readonly CodeLine[] = [
 /**
  * Step 10: the book's debugging code as a shared `CodePanel` (numbered lines; the sweep marks the four bug
  * lines one by one with the bug's number and kind, then the corrected code takes over), the book's exam note
- * (`.exam-note`) and the links to the TF-IDF page and Chapter 11's SMOTE-leakage page (`.code-links`).
+ * (`.exam-note`) and the links to the TF-IDF page and Chapter 12's SMOTE-leakage page (`.code-links`).
  */
 export class DebugCodeScene implements ViewScene {
   private readonly root: HTMLDivElement;

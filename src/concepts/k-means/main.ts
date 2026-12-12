@@ -7,7 +7,7 @@ import { mountKMeansExtra, mountKMeansParams } from './controls';
 
 export const kMeansPage: ConceptPage<KMeansParams> = {
   title: 'K-Means döngüsü',
-  chapter: 'Bölüm 7 · Kümeleme Analizi',
+  chapter: 'Bölüm 8 · Kümeleme Analizi',
   scenario: kMeansScenario,
   mountScene: mountKMeansScene,
   mountExplainExtra: mountKMeansExtra,

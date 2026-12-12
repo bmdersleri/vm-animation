@@ -1,4 +1,4 @@
-"""Generate Chapter 7 (dendrogram) data.
+"""Generate Chapter 8 (dendrogram) data.
 
 Run:   python scripts/make_dendrogram_data.py
 Check: python scripts/make_dendrogram_data.py --check   (writes nothing; exit 1 on drift)

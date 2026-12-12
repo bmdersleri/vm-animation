@@ -1,4 +1,4 @@
-"""Generate Chapter 12 (text mining: TF-IDF, cosine similarity, sentiment) data and the sklearn fixture.
+"""Generate Chapter 13 (text mining: TF-IDF, cosine similarity, sentiment) data and the sklearn fixture.
 
 Run:   python scripts/make_metin_data.py
 Check: python scripts/make_metin_data.py --check   (writes nothing; exit 1 on drift)

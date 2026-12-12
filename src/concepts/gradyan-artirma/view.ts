@@ -355,7 +355,7 @@ const COMPARE: CompareView = {
   rows: COMPARE_ROWS,
   links: [
     { href: '../boosting-ayarlari/', label: 'Boosting ayarları: ν, derinlik ve arama' },
-    { href: '../bagging/', label: 'Bölüm 9: bootstrap ve bagging' },
+    { href: '../bagging/', label: 'Bölüm 10: bootstrap ve bagging' },
   ],
 };
 

@@ -5,7 +5,7 @@ import { ACCENT, FRAME, GRID, NAVY, UNASSIGNED, WHITE, r1 } from './marks';
 import { tr, type AnySel } from './transition';
 import type { Rect } from './viewport';
 
-/** Same shape as the Chapter 7 tree branches; defined here so core does not import from concepts. */
+/** Same shape as the Chapter 8 tree branches; defined here so core does not import from concepts. */
 export interface Branch {
   /** n + merge index. */
   readonly id: number;

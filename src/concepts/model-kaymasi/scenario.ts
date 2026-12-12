@@ -92,7 +92,7 @@ export function readout(id: ScenarioId, metric: Metric, threshold: number): Read
 /** The links the lesson ends with (step 10's text names them, the code scene links them). */
 export const END_LINKS: readonly { href: string; text: string }[] = [
   { href: '../crisp-dm/', text: 'CRISP-DM döngüsü (Bölüm 1, yaygınlaştırma)' },
-  { href: '../shap-degerleri/', text: 'SHAP değerleri (Bölüm 13)' },
+  { href: '../shap-degerleri/', text: 'SHAP değerleri (Bölüm 14)' },
 ];
 
 /** Sentences the step text and the view's strips share, so each is written once. */

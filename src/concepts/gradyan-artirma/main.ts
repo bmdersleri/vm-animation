@@ -9,7 +9,7 @@ import { mountGbScene } from './scene';
 
 const gradyanArtirmaPage: ConceptPage<GbParams> = {
   title: 'Gradyan artırma: artıklarla düzeltme',
-  chapter: 'Bölüm 10 · Gradyan artırma',
+  chapter: 'Bölüm 11 · Gradyan artırma',
   scenario: gradyanArtirmaScenario,
   mountScene: mountGbScene,
   mountParams: mountGbParams,

@@ -1,4 +1,4 @@
-"""Generate Chapter 10 (gradient boosting) data and the sklearn test fixture.
+"""Generate Chapter 11 (gradient boosting) data and the sklearn test fixture.
 
 Run:   python scripts/make_boosting_data.py
 Check: python scripts/make_boosting_data.py --check   (writes nothing; exit 1 on drift)

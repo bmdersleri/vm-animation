@@ -492,7 +492,7 @@ function cardsView(id: string, p: TfidfParams): TfidfView {
       pair: { a: pair.a, b: pair.b, cos: f3(pair.cos) },
       links: [
         { href: '../duygu-analizi/', text: 'Duygu analizi: TF-IDF ve lojistik regresyon' },
-        { href: '../k-means/', text: 'K-Means döngüsü (Bölüm 7): benzerlikten kümelemeye' },
+        { href: '../k-means/', text: 'K-Means döngüsü (Bölüm 8): benzerlikten kümelemeye' },
       ],
     },
   };

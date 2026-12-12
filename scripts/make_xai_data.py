@@ -1,9 +1,9 @@
-"""Generate Chapter 13 (explainable AI: SHAP and LIME) data and the sklearn fixture.
+"""Generate Chapter 14 (explainable AI: SHAP and LIME) data and the sklearn fixture.
 
 Run:   python scripts/make_xai_data.py
 Check: python scripts/make_xai_data.py --check   (writes nothing; exit 1 on drift)
 
-Reads nothing: the book data and model (code 01 of chapter 13) are written in this file verbatim.
+Reads nothing: the book data and model (code 01 of chapter 14) are written in this file verbatim.
 Neither `shap` nor `lime` is used. SHAP is computed with the path-dependent tree conditional
 expectation (matches shap.TreeExplainer to 1e-12 on the 100 test customers); LIME is computed with a
 numpy + scipy + sklearn twin that draws the same random numbers in the same order as lime 0.2 and

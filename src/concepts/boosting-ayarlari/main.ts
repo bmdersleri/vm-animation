@@ -9,7 +9,7 @@ import { mountTuneExtra } from './extra';
 
 const boostingAyarlariPage: ConceptPage<TuneParams> = {
   title: 'Boosting ayarları: öğrenme oranı, erken durdurma, arama',
-  chapter: 'Bölüm 10 · Gradyan artırma',
+  chapter: 'Bölüm 11 · Gradyan artırma',
   scenario: boostingAyarlariScenario,
   mountScene: mountTuneScene,
   mountParams: mountTuneParams,

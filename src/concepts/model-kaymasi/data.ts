@@ -23,7 +23,7 @@ export interface Meta {
 
 export const META: Meta = generated.meta;
 
-/** Code 03 of chapter 14 and the mini application's difference. */
+/** Code 03 of chapter 15 and the mini application's difference. */
 export interface Book {
   reference: number[];
   current: number[];

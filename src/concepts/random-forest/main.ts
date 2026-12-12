@@ -8,7 +8,7 @@ import { mountRfScene } from './scene';
 
 const randomForestPage: ConceptPage<RfParams> = {
   title: 'Random Forest, OOB ve öznitelik önemi',
-  chapter: 'Bölüm 9 · Topluluk öğrenmesi',
+  chapter: 'Bölüm 10 · Topluluk öğrenmesi',
   scenario: randomForestScenario,
   mountScene: mountRfScene,
   mountParams: mountRfParams,

@@ -404,7 +404,7 @@ function cardsView(id: string): ShapView {
       ],
       links: [
         { href: '../lime-yerel/', text: 'LIME: yerel vekil model ve SHAP ile karşılaştırma' },
-        { href: '../random-forest/', text: 'Random Forest, OOB ve öznitelik önemi (Bölüm 9)' },
+        { href: '../random-forest/', text: 'Random Forest, OOB ve öznitelik önemi (Bölüm 10)' },
       ],
     },
   };

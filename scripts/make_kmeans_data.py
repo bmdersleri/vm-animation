@@ -1,4 +1,4 @@
-"""Generate Chapter 7 (K-Means) data and an independent sklearn fixture.
+"""Generate Chapter 8 (K-Means) data and an independent sklearn fixture.
 
 Run:   python scripts/make_kmeans_data.py
 Check: python scripts/make_kmeans_data.py --check   (writes nothing; exit 1 on drift)
