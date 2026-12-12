@@ -17,7 +17,7 @@ const CH: Record<number, string> = {
   7: 'Regresyon Analizi: Doğrusal Regresyon, Düzenlileştirme ve Regresyon Ağaçları',
   8: 'Kümeleme Analizi: K-Means, Hiyerarşik Kümeleme ve DBSCAN',
   9: 'Birliktelik Kuralı Madenciliği: Apriori ve FP-Growth',
-  10: 'Topluluk Öğrenmesi (Ensemble): Bagging ve Random Forest',
+  10: 'Topluluk Öğrenmesi: Bagging ve Rastgele Orman',
   11: 'İleri Gradyan Artırma: XGBoost, LightGBM ve Optimizasyon',
   12: 'Dengesiz Veri Kümeleri ve Gerçek Dünya Veri Tuzakları',
   13: 'Metin Madenciliğine Giriş: TF-IDF ve Duygu Analizi',

@@ -15,7 +15,7 @@
 
 /* CV panel: curve, SE band, markers, 1-SE threshold */
 .dz-plot .lc-series.dz-cv { stroke:var(--navy); stroke-width:3.5; }
-.dz-plot .dz-band { fill:var(--navy); fill-opacity:.16; stroke:none; }
+.dz-plot .dz-band { fill:var(--navy); fill-opacity:.3; stroke:var(--navy); stroke-opacity:.35; stroke-width:1; }
 .dz-plot .dz-cv-dot { fill:var(--accent); stroke:var(--navy); stroke-width:2; }
 .dz-plot .lc-pin { fill:var(--surface); stroke:var(--navy); stroke-width:3; }
 .dz-plot .lc-pin.dz-pin-se { stroke:var(--accent); }
@@ -29,7 +29,7 @@
 .dz-features { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
 .dz-feature { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:4px 8px; padding:3px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--line); font-size:var(--fs-tick); }
 .dz-feature .dz-chip { width:14px; height:14px; border-radius:3px; background:var(--chip); }
-.dz-feature .dz-name { overflow-wrap:anywhere; font-weight:600; }
+.dz-feature .dz-name { overflow-wrap:normal; word-break:normal; font-weight:600; }
 .dz-feature .dz-coef { font-variant-numeric:tabular-nums; text-align:right; min-width:5.2ch; }
 .dz-feature .dz-badge { visibility:hidden; padding:0 6px; border-radius:10px; background:var(--accent-soft); color:var(--accent-text); font-weight:700; font-size:.85em; }
 .dz-feature[data-zero='1'] { border-style:dashed; border-color:var(--accent); background:var(--accent-soft); }

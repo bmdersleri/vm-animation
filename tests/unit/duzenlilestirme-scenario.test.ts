@@ -105,8 +105,14 @@ describe('scenario', () => {
     expect(s.params).toMatchObject({ ai: 0 });
     expect(nonzeroCount('ridge', 0)).toBe(8);
     expect(nonzeroCount('lasso', 0)).toBe(8);
-    expect(s.text).toContain(f(yol.ridge.katsayilar[0][0], 2));
     expect(s.text).toContain(alphaText(yol.alfalar[0]));
+    // the book's OLS column (final.md L893), not the ridge/lasso value at the smallest alpha
+    expect(yol.ekk.map((v) => f(v, 2))).toContain('−43,39');
+    expect(s.text).toContain('DataUsageGB 101,77');
+    expect(s.text).toContain('Contract_Two year −43,39');
+    expect(s.text).not.toContain('−43,38');
+    expect(s.text).not.toMatch(/aynı katsayıları/);
+    expect(s.text).toMatch(/\(EKK\) çözümüne çok yakın/);
   });
 
   it('step 2 (ridge): coefficients shrink with alpha, but none is ever zero', () => {
@@ -136,6 +142,13 @@ describe('scenario', () => {
       expect(at, o.feature).toBeGreaterThanOrEqual(0);
       text = text.slice(at);
     }
+    // the book's own elimination order and alphas (final.md "Lasso eleme sırası", 200-point grid)
+    const book: [string, string][] = [
+      ['NumServices', '0,71'], ['InternetService_No', '1,34'], ['tenure', '2,25'], ['Contract_One year', '3,07'],
+      ['CallMinutes', '4,66'], ['Contract_Two year', '6,37'], ['InternetService_Fiber optic', '13,20'], ['DataUsageGB', '105,96'],
+    ];
+    expect(yol.lasso.eleme.map((e) => [e.ozellik, f(e.alfa, 2)])).toEqual(book);
+    for (const [name, a] of book) expect(s.text, name).toContain(`${name} (${a === '0,71' ? 'α = ' : ''}${a})`);
     // the count of zeros never goes down as alpha grows
     let prev = 8;
     for (let i = 0; i < yol.alfalar.length; i++) {
@@ -237,7 +250,7 @@ describe('scene', () => {
     const { el } = setup();
     const text = el.textContent ?? '';
     expect(text).toContain('101,77');
-    expect(text).toContain('−43,38');
+    expect(text).toContain('−43,38'); // the scene shows the ridge value at the smallest alpha
     expect(text).not.toMatch(/NaN|undefined|Infinity/);
   });
 

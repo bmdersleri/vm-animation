@@ -12,7 +12,8 @@ ONCE on all data, as in that figure; KFold(5, shuffle, seed 42). Alpha grid: uni
 ridge grid logspace(-1, 4, 60) and lasso grid logspace(-2, 2.5, 60), so ridge and lasso CV
 selections equal the book's own grids' selections. Book numbers asserted (exit 1 on mismatch):
 lasso CV-min alpha 0.0169 (zero coefficients: none), lasso 1-SE alpha 1.63 (zeroes NumServices and
-InternetService_No), ridge MSE-criterion CV-min alpha 1.54, ridge 1-SE alpha 76.09.
+InternetService_No), lasso elimination order on logspace(-2, 2.5, 200) (0.71 ... 105.96, as printed in
+the book), OLS coefficients (LinearRegression on the same Z), ridge MSE-criterion CV-min alpha 1.54, ridge 1-SE alpha 76.09.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.linear_model import Lasso, Ridge
+from sklearn.linear_model import LinearRegression, Lasso, Ridge
 from sklearn.model_selection import KFold, cross_val_score
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -39,6 +40,12 @@ CATEGORICAL = ["Contract", "InternetService"]
 RIDGE_GRID = np.logspace(-1, 4, 60)
 LASSO_GRID = np.logspace(-2, 2.5, 60)
 SEED = 42
+# The book's elimination-order scan (final.md "Lasso yolu"): np.logspace(-2, 2.5, 200), first alpha with coef == 0.
+ELEME_GRID = np.logspace(-2, 2.5, 200)
+BOOK_ELEME = [0.71, 1.34, 2.25, 3.07, 4.66, 6.37, 13.20, 105.96]
+BOOK_ELEME_NAMES = ["NumServices", "InternetService_No", "tenure", "Contract_One year", "CallMinutes",
+                    "Contract_Two year", "InternetService_Fiber optic", "DataUsageGB"]
+BOOK_OLS = {"DataUsageGB": 101.77, "Contract_Two year": -43.39, "NumServices": 14.13}
 SIG = 5
 
 
@@ -88,6 +95,13 @@ def generate(csv: Path) -> dict:
         zero_min = [n for n, c in zip(names, Lasso(alpha=l_min, max_iter=50000).fit(z, y).coef_) if c == 0]
         zero_1se = [n for n, c in zip(names, Lasso(alpha=l_1se, max_iter=50000).fit(z, y).coef_) if c == 0]
         ridge_zero = int((path["Ridge"] == 0).sum())
+        # the book's own elimination order (200-point grid, Lasso on the once-fitted Z)
+        eleme: dict[str, float] = {}
+        for a in ELEME_GRID:
+            for n, c in zip(names, Lasso(alpha=a, max_iter=50000).fit(z, y).coef_):
+                if c == 0 and n not in eleme:
+                    eleme[n] = float(a)
+        ekk = LinearRegression().fit(z, y).coef_
 
     if round(l_min, 2) != 0.02 or zero_min:
         fail(f"lasso CV-min: alpha {l_min:.4f}, zeroed {zero_min}")
@@ -97,6 +111,11 @@ def generate(csv: Path) -> dict:
         fail(f"ridge: min {r_min:.4f}, 1se {r_1se:.4f}")
     if ridge_zero:
         fail("ridge path has exact zero coefficients")
+    if list(eleme) != BOOK_ELEME_NAMES or [round(a, 2) for a in eleme.values()] != BOOK_ELEME:
+        fail(f"lasso elimination order: {[(n, round(a, 2)) for n, a in eleme.items()]}")
+    for n, v in BOOK_OLS.items():
+        if round(float(ekk[names.index(n)]), 2) != v:
+            fail(f"OLS coefficient {n}: {ekk[names.index(n)]:.4f}, book {v}")
 
     def mat(m):
         return [[sig(v) for v in row] for row in m]
@@ -105,7 +124,10 @@ def generate(csv: Path) -> dict:
         "ozellikler": names,
         "alfalar": [sig(a) for a in grid],
         "ridge": {"katsayilar": mat(path["Ridge"])},
-        "lasso": {"katsayilar": mat(path["Lasso"]), "cv_ortalama": [sig(v) for v in l_mean],
+        "ekk": [sig(v) for v in ekk],
+        "lasso": {"katsayilar": mat(path["Lasso"]),
+                  "eleme": [{"ozellik": n, "alfa": sig(a)} for n, a in eleme.items()],
+                  "cv_ortalama": [sig(v) for v in l_mean],
                   "cv_se": [sig(v) for v in l_se], "alfa_min": sig(l_min), "alfa_1se": sig(l_1se)},
         "ridge_cv": {"cv_ortalama": [sig(v) for v in r_mean], "cv_se": [sig(v) for v in r_se],
                      "alfa_min": sig(r_min), "alfa_1se": sig(r_1se)},

@@ -6,8 +6,10 @@ import yolRaw from './data/yol.json';
 export interface YolData {
   ozellikler: string[];
   alfalar: number[];
+  /** True OLS coefficients (LinearRegression on the same standardized design), in `ozellikler` order. */
+  ekk: number[];
   ridge: { katsayilar: number[][] };
-  lasso: { katsayilar: number[][]; cv_ortalama: number[]; cv_se: number[]; alfa_min: number; alfa_1se: number };
+  lasso: { katsayilar: number[][]; eleme: { ozellik: string; alfa: number }[]; cv_ortalama: number[]; cv_se: number[]; alfa_min: number; alfa_1se: number };
   ridge_cv: { cv_ortalama: number[]; cv_se: number[]; alfa_min: number; alfa_1se: number };
 }
 
@@ -54,14 +56,9 @@ export function zeroNames(method: Method, ai: number): string[] {
 
 export const nonzeroCount = (method: Method, ai: number): number => FEATURE_N - zeroNames(method, ai).length;
 
-/** Lasso: each feature with the first grid alpha at which its coefficient is zero, earliest first. */
+/** Lasso elimination order as the book prints it (200-point scan, first alpha with coef == 0), earliest first. */
 export function zeroOrder(): { feature: string; alpha: number }[] {
-  const out: { feature: string; alpha: number; j: number }[] = [];
-  yol.ozellikler.forEach((feature, j) => {
-    const i = yol.lasso.katsayilar.findIndex((row) => row[j] === 0);
-    if (i >= 0) out.push({ feature, alpha: yol.alfalar[i], j });
-  });
-  return out.sort((a, b) => a.alpha - b.alpha || a.j - b.j).map(({ feature, alpha }) => ({ feature, alpha }));
+  return yol.lasso.eleme.map((e) => ({ feature: e.ozellik, alpha: e.alfa }));
 }
 
 export interface CvInfo {
@@ -95,7 +92,7 @@ const LAST = ALPHA_N - 1;
 /** Alpha indices a sweep step plays: every fourth grid point, then the last. */
 const SWEEP_VALUES = [...Array.from({ length: Math.floor(LAST / 4) + 1 }, (_, k) => k * 4), LAST].filter((v, k, a) => a.indexOf(v) === k);
 
-const ols = yol.ridge.katsayilar[0];
+const ols = yol.ekk;
 const olsMax = Math.max(...ols);
 const olsMin = Math.min(...ols);
 const nameOf = (v: number): string => yol.ozellikler[ols.indexOf(v)];
@@ -112,7 +109,7 @@ export const duzenlilestirmeScenario: Scenario<DzParams> = {
     {
       id: 'ekk',
       title: 'Ceza yokken: EKK katsayıları',
-      text: `Ceza katsayısı α çok küçükken (burada α = ${alphaText(yol.alfalar[0])}) ceza etkisizdir; ridge ve lasso, en küçük kareler (EKK) çözümüyle aynı katsayıları verir: ${nameOf(olsMax)} ${coefText(olsMax)}, ${nameOf(olsMin)} ${coefText(olsMin)}. Sekiz katsayının hiçbiri sıfır değildir.`,
+      text: `Ceza katsayısı α çok küçükken (burada α = ${alphaText(yol.alfalar[0])}) ceza neredeyse etkisizdir: en küçük α değerinde iki yöntemin katsayıları en küçük kareler (EKK) çözümüne çok yakındır (EKK: ${nameOf(olsMax)} ${coefText(olsMax)}, ${nameOf(olsMin)} ${coefText(olsMin)}). Sekiz katsayının hiçbiri sıfır değildir.`,
       labText: 'Yöntemi ve α kaydırıcısını değiştirin: en küçük α değerinde iki yöntem de EKK çözümüne yakındır. Katsayılar ve sıfır olmayan katsayı sayısı sahnede canlı okunur.',
       params: { method: 'ridge', ai: 0 },
     },
@@ -128,7 +125,7 @@ export const duzenlilestirmeScenario: Scenario<DzParams> = {
     {
       id: 'lasso',
       title: 'Lasso: katsayılar tek tek sıfıra iner',
-      text: `Lasso katsayıları tam sıfıra indirir ve özellikleri tek tek eler: ${order.map((o, k) => `${o.feature} (${k === 0 ? 'α = ' : ''}${alphaText(o.alpha)})`).join(', ')}. En büyük α değerinde (${alphaText(yol.alfalar[LAST])}) sekiz katsayı da sıfırdır.`,
+      text: `Lasso katsayıları tam sıfıra indirir ve özellikleri tek tek eler: ${order.map((o, k) => `${o.feature} (${k === 0 ? 'α = ' : ''}${f(o.alpha, 2)})`).join(', ')}. En büyük α değerinde (${alphaText(yol.alfalar[LAST])}) sekiz katsayı da sıfırdır.`,
       labText: 'Lasso seçiliyken α değerini büyütün: sıfır olmayan katsayı sayısı basamak basamak azalır. Sıfırlanan özellikler kesikli çizgiyle ve sıfır etiketiyle işaretlenir.',
       term: 'lasso (L1 cezası)',
       params: { method: 'lasso', ai: LAST },

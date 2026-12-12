@@ -89,7 +89,7 @@ export function mountDzScene(host: HTMLElement, player: StepPlayer<DzParams>, in
     chip.style.setProperty('--chip', CLUSTER[j % CLUSTER.length]);
     const badge = el(doc, 'span', 'dz-badge', 'sıfır');
     const value = el(doc, 'strong', 'dz-coef');
-    li.append(chip, el(doc, 'span', 'dz-name', name), value, badge);
+    li.append(chip, el(doc, 'span', 'dz-name', name.replace(/_/g, '_\u200b')), value, badge);
     list.append(li);
     return { li, value };
   });
