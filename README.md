@@ -1,6 +1,6 @@
 # VM Animasyon
 
-Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sırasında kullanılmak üzere hazırlanmış statik bir Türkçe öğretim sitesi. Yayındaki kavramlar: **k-En Yakın Komşu (k-NN)**, **Karar Ağacı**, **Naive Bayes**, **Eksik Veri ve IQR Aykırı Değer** ile **Ölçekleme ve Veri Sızıntısı**, **PCA ve t-SNE ile Boyut İndirgeme**, **Özellik Seçimi (filtre ve sarmalayıcı)**, **Karmaşıklık Matrisi ve Metrikler**, **ROC, PR ve Karar Eşiği**, **Çapraz Doğrulama ve Veri Sızıntısı**, **K-Means Döngüsü**, **k Sayısının Seçimi**, **DBSCAN**, **Hiyerarşik Kümeleme ve Dendrogram**, **Destek, Güven ve Lift**, **Apriori ve FP-Growth**, **Bootstrap ve Bagging**, **Random Forest, OOB ve Öznitelik Önemi**, **Gradyan Artırma (artıklarla düzeltme)**, **Boosting Ayarları (öğrenme oranı, erken durdurma, arama)**, **Dağılım, Ortalama–Medyan ve Çarpıklık**, **Normal Dağılım ve Standart Sapma**, **Korelasyon, Isı Haritası ve Anscombe Dörtlüsü**, **Kutu Grafiği (çeyrekler ve aykırı değerler)**, **CRISP-DM döngüsü (altı evre ve geri dönüşler)** ile **Model Kayması ve İzleme Eşiği**.
+Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sırasında kullanılmak üzere hazırlanmış statik bir Türkçe öğretim sitesi. Yayındaki kavramlar: **k-En Yakın Komşu (k-NN)**, **Karar Ağacı**, **Naive Bayes**, **Eksik Veri ve IQR Aykırı Değer** ile **Ölçekleme ve Veri Sızıntısı**, **PCA ve t-SNE ile Boyut İndirgeme**, **Özellik Seçimi (filtre ve sarmalayıcı)**, **Karmaşıklık Matrisi ve Metrikler**, **ROC, PR ve Karar Eşiği**, **Çapraz Doğrulama ve Veri Sızıntısı**, **K-Means Döngüsü**, **k Sayısının Seçimi**, **DBSCAN**, **Hiyerarşik Kümeleme ve Dendrogram**, **Destek, Güven ve Lift**, **Apriori ve FP-Growth**, **Bootstrap ve Bagging**, **Random Forest, OOB ve Öznitelik Önemi**, **Gradyan Artırma (artıklarla düzeltme)**, **Düzenlileştirme (ridge ve lasso katsayı yolu)**, **Boosting Ayarları (öğrenme oranı, erken durdurma, arama)**, **Dağılım, Ortalama–Medyan ve Çarpıklık**, **Normal Dağılım ve Standart Sapma**, **Korelasyon, Isı Haritası ve Anscombe Dörtlüsü**, **Kutu Grafiği (çeyrekler ve aykırı değerler)**, **CRISP-DM döngüsü (altı evre ve geri dönüşler)** ile **Model Kayması ve İzleme Eşiği**.
 
 İçerik, "Modern Veri Madenciliğine Giriş" kitabına (Prof. Dr. İsmail KIRBAŞ) dayanır.
 
@@ -40,6 +40,7 @@ Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sıras
 - Çapraz doğrulama: https://bmdersleri.github.io/vm-animation/capraz-dogrulama/
 - K-Means döngüsü: https://bmdersleri.github.io/vm-animation/k-means/
 - k sayısının seçimi: https://bmdersleri.github.io/vm-animation/k-secimi/
+- Düzenlileştirme (ridge ve lasso katsayı yolu): https://bmdersleri.github.io/vm-animation/duzenlilestirme/
 
 Site, GitHub Pages etkinleştirildiğinde (Settings > Pages > Source: GitHub Actions) `main` dalına her push ile yayına girer. GitHub Actions yalnızca derleyip yayınlar; testler yerelde çalışır. `npm ci` bir push öncesi kancası (`.githooks/pre-push`) kurar: `main`'e her push'tan önce `npm run check` kendiliğinden çalışır ve geçmezse push durur.
 
