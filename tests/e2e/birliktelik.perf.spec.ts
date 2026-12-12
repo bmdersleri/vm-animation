@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { gotoStep, open, p95, round } from './helpers';
 
 /*
- * Performance budget for the Chapter 8 pages: toggling Lab one-hot cells and dragging the
+ * Performance budget for the Chapter 9 pages: toggling Lab one-hot cells and dragging the
  * apriori min_support slider never stutter. Thresholds match pca.perf.spec.ts and are fixed;
  * a miss is fixed in the code, never here. Runs in the `performans` project with one worker.
  */

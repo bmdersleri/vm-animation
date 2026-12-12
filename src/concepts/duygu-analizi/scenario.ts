@@ -86,7 +86,7 @@ export const duyguAnaliziScenario: Scenario<SentimentParams> = {
       id: 'test-sonuc',
       title: 'Test sonucu',
       term: 'karışıklık matrisi',
-      text: `Unigram model ${nTest} test yorumunda: doğruluk ${pc(uni.accuracy)}; olumsuz sınıf için kesinlik ${pc(mNeg.precision ?? 0)}, duyarlılık ${pc(mNeg.recall ?? 0)}. Kitabın ${k4.docs.length} yorumluk örneğinde test ${k4.testIdx.length} yorum, doğruluk ${f2(k4.accuracy)}: ${k4.testIdx.length} yorumla ölçülen başarı ölçüm değildir. Dengesiz sınıflarda doğruluk yanıltır (Bölüm 11).`,
+      text: `Unigram model ${nTest} test yorumunda: doğruluk ${pc(uni.accuracy)}; olumsuz sınıf için kesinlik ${pc(mNeg.precision ?? 0)}, duyarlılık ${pc(mNeg.recall ?? 0)}. Kitabın ${k4.docs.length} yorumluk örneğinde test ${k4.testIdx.length} yorum, doğruluk ${f2(k4.accuracy)}: ${k4.testIdx.length} yorumla ölçülen başarı ölçüm değildir. Dengesiz sınıflarda doğruluk yanıltır (Bölüm 12).`,
       labText:
         'Bigram anahtarıyla modeli seçin: matris ve ölçütler seçtiğiniz modelin test sonucunu gösterir.',
     },

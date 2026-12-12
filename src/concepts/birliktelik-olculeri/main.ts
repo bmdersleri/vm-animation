@@ -7,7 +7,7 @@ import { mountBirliktelikOlculeriScene } from './scene';
 
 export const birliktelikOlculeriPage: ConceptPage<BirliktelikOlculeriParams> = {
   title: 'Destek, güven ve lift',
-  chapter: 'Bölüm 8 · Birliktelik Kuralı Madenciliği',
+  chapter: 'Bölüm 9 · Birliktelik Kuralı Madenciliği',
   scenario: birliktelikOlculeriScenario,
   mountScene: mountBirliktelikOlculeriScene,
   mountParams: mountBirliktelikOlculeriParams,

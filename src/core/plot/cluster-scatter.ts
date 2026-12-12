@@ -4,7 +4,7 @@ import { AMBIGUITY_SLACK, LABEL_FALLBACK_PX, chooseOffset, labelArea, offsets, t
 import { tr, type AnySel } from './transition';
 import { fitEqualAspect, type Domain, type Rect, type Scales } from './viewport';
 
-/** Same shape as the Chapter 7 data type; defined here so core does not import from concepts. */
+/** Same shape as the Chapter 8 data type; defined here so core does not import from concepts. */
 export type Pt = readonly [number, number];
 
 export interface ClusterScatterSpec {

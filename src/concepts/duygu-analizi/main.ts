@@ -8,7 +8,7 @@ import { mountSentimentScene } from './scene';
 
 const duyguAnaliziPage: ConceptPage<SentimentParams> = {
   title: 'Duygu analizi: TF-IDF ve lojistik regresyon',
-  chapter: 'Bölüm 12 · Metin madenciliğine giriş',
+  chapter: 'Bölüm 13 · Metin madenciliğine giriş',
   scenario: duyguAnaliziScenario,
   mountScene: mountSentimentScene,
   mountParams: mountSentimentParams,

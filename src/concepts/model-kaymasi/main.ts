@@ -7,7 +7,7 @@ import { mountKaymaScene } from './scene';
 
 const modelKaymasiPage: ConceptPage<KaymaParams> = {
   title: 'Model kayması ve izleme eşiği',
-  chapter: 'Bölüm 14 · Büyük veri, MLOps ve etik',
+  chapter: 'Bölüm 15 · Büyük veri, MLOps ve etik',
   scenario: modelKaymasiScenario,
   mountScene: mountKaymaScene,
   mountParams: mountKaymaParams,

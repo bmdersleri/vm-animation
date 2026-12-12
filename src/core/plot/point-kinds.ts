@@ -4,7 +4,7 @@ import { ACCENT, CLUSTER, NAVY, UNASSIGNED, WHITE, r1 } from './marks';
 import { tr, type AnySel } from './transition';
 import { fitEqualAspect, type Domain, type Rect, type Scales } from './viewport';
 
-/** Same shapes as the Chapter 7 data types; defined here so core does not import from concepts. */
+/** Same shapes as the Chapter 8 data types; defined here so core does not import from concepts. */
 export type Pt = readonly [number, number];
 export type Kind = 'core' | 'border' | 'noise';
 

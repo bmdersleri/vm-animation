@@ -7,7 +7,7 @@ import { mountKSecimiScene } from './scene';
 
 export const kSecimiPage: ConceptPage<KSecimiParams> = {
   title: 'k sayısının seçimi',
-  chapter: 'Bölüm 7 · Kümeleme Analizi',
+  chapter: 'Bölüm 8 · Kümeleme Analizi',
   scenario: kSecimiScenario,
   mountScene: mountKSecimiScene,
   mountParams: mountKSecimiParams,

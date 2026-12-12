@@ -120,7 +120,7 @@ export function resultsCard(doc: Document, c: ResultsCard, hypothetical: boolean
       const a = doc.createElement('a');
       a.className = 'card-link';
       a.setAttribute('href', '../model-kaymasi/');
-      a.textContent = 'Model kayması (Bölüm 14)';
+      a.textContent = 'Model kayması (Bölüm 15)';
       rule.append(a);
     }
     board.append(rule);

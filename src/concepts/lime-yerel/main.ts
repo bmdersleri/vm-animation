@@ -8,7 +8,7 @@ import { mountLimeScene } from './scene';
 
 const limeYerelPage: ConceptPage<LimeParams> = {
   title: 'LIME: yerel vekil model ve SHAP ile karşılaştırma',
-  chapter: 'Bölüm 13 · Açıklanabilir yapay zekâ',
+  chapter: 'Bölüm 14 · Açıklanabilir yapay zekâ',
   scenario: limeYerelScenario,
   mountScene: mountLimeScene,
   mountParams: mountLimeParams,

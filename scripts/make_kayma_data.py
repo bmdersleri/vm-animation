@@ -1,11 +1,11 @@
-"""Generate Chapter 14 (model drift and monitoring) data and the scikit-learn fixture.
+"""Generate Chapter 15 (model drift and monitoring) data and the scikit-learn fixture.
 
 Run:   python scripts/make_kayma_data.py
 Check: python scripts/make_kayma_data.py --check   (writes nothing; exit 1 on drift)
 Seed:  python scripts/make_kayma_data.py --find-seed   (first seed from 0 that passes every check;
        writes nothing; the result is written once into SEED below)
 
-Reads nothing (no CSV): the book code 03 of chapter 14 (mean difference against a threshold) is
+Reads nothing (no CSV): the book code 03 of chapter 15 (mean difference against a threshold) is
 written in this file verbatim; the customers are simulated.
 
 Writes (relative to the repo root):
@@ -134,7 +134,7 @@ def delay(al, change):
 
 
 def book_part():
-    """Code 03 of chapter 14, verbatim."""
+    """Code 03 of chapter 15, verbatim."""
     ref = [45, 51, 54, 62, 67]
     cur = [58, 64, 71, 76, 82]
     fark = abs(statistics.mean(ref) - statistics.mean(cur))

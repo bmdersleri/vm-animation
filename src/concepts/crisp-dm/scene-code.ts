@@ -3,7 +3,7 @@ import { el } from './scene-base';
 import type { CodeCard } from './view';
 
 const LINKS = [
-  { href: '../model-kaymasi/', text: 'Model kayması (Bölüm 14)' },
+  { href: '../model-kaymasi/', text: 'Model kayması (Bölüm 15)' },
   { href: '../dagilim-carpiklik/', text: 'Dağılım ve çarpıklık (Bölüm 2)' },
 ];
 

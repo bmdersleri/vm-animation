@@ -35,7 +35,7 @@ export function rankDesc(counts: readonly number[]): number[] {
   return counts.map((_, i) => i).sort((a, b) => counts[b] - counts[a] || a - b);
 }
 
-/** Verdict of an OOB tally: the majority class; a tie goes to Kaldı as everywhere on the Chapter 9 pages. */
+/** Verdict of an OOB tally: the majority class; a tie goes to Kaldı as everywhere on the Chapter 10 pages. */
 export function oobVerdict(ayrildi: number, kaldi: number): 'Ayrıldı' | 'Kaldı' | null {
   const n = ayrildi + kaldi;
   if (n === 0) return null;

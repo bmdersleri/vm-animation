@@ -1,0 +1,61 @@
+/* Regularization page; every text size is a theme token. */
+.dz-scene { width:100%; height:100%; min-height:0; display:flex; gap:12px; font-family:var(--font); color:var(--navy); }
+.dz-plot-host { position:relative; flex:1 1 0; min-width:0; min-height:0; }
+.dz-plot { position:absolute; inset:0; display:block; overflow:visible; }
+.dz-plot text { font-size:var(--fs-tick); fill:var(--navy); font-variant-numeric:tabular-nums; }
+.dz-plot .axis-title { font-size:var(--fs-axis); font-weight:600; }
+
+/* coefficient panel */
+.dz-plot .lc-series { fill:none; stroke-width:3; stroke-linejoin:round; }
+.dz-plot .dz-zero-line { stroke:var(--navy); stroke-opacity:.55; stroke-width:1.5; }
+.dz-plot .dz-cursor { stroke:var(--accent); stroke-width:2.5; stroke-dasharray:7 5; }
+.dz-plot .dz-dot { stroke:var(--surface); stroke-width:1.5; }
+.dz-plot .dz-zero-ring { fill:none; stroke:var(--accent); stroke-width:3; }
+.dz-plot .dz-cursor-label { font-weight:700; fill:var(--accent-text); paint-order:stroke; stroke:var(--bg); stroke-width:4px; stroke-linejoin:round; }
+
+/* CV panel: curve, SE band, markers, 1-SE threshold */
+.dz-plot .lc-series.dz-cv { stroke:var(--navy); stroke-width:3.5; }
+.dz-plot .dz-band { fill:var(--navy); fill-opacity:.3; stroke:var(--navy); stroke-opacity:.35; stroke-width:1; }
+.dz-plot .dz-cv-dot { fill:var(--accent); stroke:var(--navy); stroke-width:2; }
+.dz-plot .lc-pin { fill:var(--surface); stroke:var(--navy); stroke-width:3; }
+.dz-plot .lc-pin.dz-pin-se { stroke:var(--accent); }
+.dz-plot .lc-pin-label, .dz-plot .lc-ref-label { font-weight:600; paint-order:stroke; stroke:var(--bg); stroke-width:5px; stroke-linejoin:round; }
+.dz-plot .lc-ref.dz-thr { stroke:var(--accent); }
+.dz-plot .lc-ref-label.dz-thr { fill:var(--accent-text); stroke:none; }
+
+/* legend: one row per feature */
+.dz-legend { flex:0 0 auto; width:clamp(240px, 30%, 420px); min-height:0; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+.dz-nonzero { margin:0; padding:6px 10px; border-left:4px solid var(--navy); border-radius:6px; background:var(--bg); font-size:var(--fs-body); font-weight:700; font-variant-numeric:tabular-nums; }
+.dz-features { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.dz-feature { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:4px 8px; padding:3px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--line); font-size:var(--fs-tick); }
+.dz-feature .dz-chip { width:14px; height:14px; border-radius:3px; background:var(--chip); }
+.dz-feature .dz-name { overflow-wrap:normal; word-break:normal; font-weight:600; }
+.dz-feature .dz-coef { font-variant-numeric:tabular-nums; text-align:right; min-width:5.2ch; }
+.dz-feature .dz-badge { visibility:hidden; padding:0 6px; border-radius:10px; background:var(--accent-soft); color:var(--accent-text); font-weight:700; font-size:.85em; }
+.dz-feature[data-zero='1'] { border-style:dashed; border-color:var(--accent); background:var(--accent-soft); }
+.dz-feature[data-zero='1'] .dz-badge { visibility:visible; }
+.dz-feature[data-zero='1'] .dz-name, .dz-feature[data-zero='1'] .dz-coef { color:var(--accent-text); }
+
+@media (max-width:900px) {
+  .dz-scene { flex-direction:column; }
+  .dz-plot-host { flex:1 0 auto; min-height:520px; }
+  .dz-legend { width:auto; overflow:visible; }
+  .dz-features { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .dz-feature { grid-template-columns:auto minmax(0,1fr) auto; }
+  .dz-feature .dz-badge { display:none; }
+}
+@media (max-width:520px) {
+  .dz-features { grid-template-columns:minmax(0,1fr); }
+  .dz-feature .dz-name { overflow-wrap:normal; }
+}
+
+/* Lab controls */
+.dz-params { display:grid; gap:10px; }
+.dz-params .ctl.range { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; }
+.dz-params .ctl-label { font-weight:600; }
+.dz-params .dz-alpha { font-weight:700; font-variant-numeric:tabular-nums; }
+.dz-params input[type='range'] { grid-column:1 / -1; width:100%; min-height:var(--ctl); margin:0; accent-color:var(--navy); }
+.dz-params .dz-method { display:flex; gap:16px; min-height:var(--ctl); align-items:center; }
+.dz-params .dz-radio { display:inline-flex; align-items:center; gap:6px; font-weight:600; }
+.dz-params .dz-radio input { width:20px; height:20px; accent-color:var(--navy); }
+.dz-params .dz-count { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }

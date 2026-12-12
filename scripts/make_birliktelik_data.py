@@ -1,4 +1,4 @@
-"""Generate Chapter 8 (birliktelik / association rules) data.
+"""Generate Chapter 9 (birliktelik / association rules) data.
 
 Run:   python scripts/make_birliktelik_data.py
 Check: python scripts/make_birliktelik_data.py --check   (writes nothing; exit 1 on drift)

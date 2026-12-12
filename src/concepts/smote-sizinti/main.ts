@@ -8,7 +8,7 @@ import { mountLeakScene } from './scene';
 
 const smoteSizintiPage: ConceptPage<LeakParams> = {
   title: 'SMOTE sızıntısı ve PR-AUC',
-  chapter: 'Bölüm 11 · Dengesiz veri ve tuzaklar',
+  chapter: 'Bölüm 12 · Dengesiz veri ve tuzaklar',
   scenario: smoteSizintiScenario,
   mountScene: mountLeakScene,
   mountParams: mountLeakParams,

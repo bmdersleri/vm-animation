@@ -8,7 +8,7 @@ import { mountShapScene } from './scene';
 
 const shapDegerleriPage: ConceptPage<ShapParams> = {
   title: 'SHAP: Shapley değerleriyle katkı',
-  chapter: 'Bölüm 13 · Açıklanabilir yapay zekâ',
+  chapter: 'Bölüm 14 · Açıklanabilir yapay zekâ',
   scenario: shapDegerleriScenario,
   mountScene: mountShapScene,
   mountParams: mountShapParams,

@@ -1,4 +1,4 @@
-"""Generate Chapter 7 (DBSCAN) data and an independent sklearn fixture.
+"""Generate Chapter 8 (DBSCAN) data and an independent sklearn fixture.
 
 Run:   python scripts/make_dbscan_data.py
 Check: python scripts/make_dbscan_data.py --check   (writes nothing; exit 1 on drift)

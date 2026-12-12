@@ -8,7 +8,7 @@ import { mountBaggingScene } from './scene';
 
 const baggingPage: ConceptPage<BaggingParams> = {
   title: 'Bootstrap ve bagging',
-  chapter: 'Bölüm 9 · Topluluk öğrenmesi',
+  chapter: 'Bölüm 10 · Topluluk öğrenmesi',
   scenario: baggingScenario,
   mountScene: mountBaggingScene,
   mountParams: mountBaggingParams,

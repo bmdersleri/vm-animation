@@ -1,4 +1,4 @@
-"""Generate Chapter 11 (imbalanced data, SMOTE leakage) data and the sklearn test fixture.
+"""Generate Chapter 12 (imbalanced data, SMOTE leakage) data and the sklearn test fixture.
 
 Run:   python scripts/make_dengesiz_data.py
 Check: python scripts/make_dengesiz_data.py --check   (writes nothing; exit 1 on drift)

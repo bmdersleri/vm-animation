@@ -18,7 +18,7 @@ export interface PlotFonts { tick: number; axis: number }
 /** The marks layer a frame hosts: it only has to follow the plot rect and clean up. */
 export interface FrameLayer { resize(r: Rect): void; destroy(): void }
 
-/** What differs between pages; every default is the Chapter 7 K-Means value. */
+/** What differs between pages; every default is the Chapter 8 K-Means value. */
 export interface FrameOptions<L extends FrameLayer> {
   domain?: Domain;
   xTitle?: string;
@@ -28,7 +28,7 @@ export interface FrameOptions<L extends FrameLayer> {
 }
 
 /**
- * The Chapter 7 scatter frame shared by both pages: axes and a ClusterScatterLayer laid out with
+ * The Chapter 8 scatter frame shared by both pages: axes and a ClusterScatterLayer laid out with
  * equal aspect in the plot host. The axes are redrawn only when the size, mode or fonts change.
  */
 export class ClusterPlotFrame<L extends FrameLayer = ClusterScatterLayer> {

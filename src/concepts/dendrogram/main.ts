@@ -7,7 +7,7 @@ import { mountDendrogramScene } from './scene';
 
 export const dendrogramPage: ConceptPage<DendrogramParams> = {
   title: 'Hiyerarşik kümeleme ve dendrogram',
-  chapter: 'Bölüm 7 · Kümeleme Analizi',
+  chapter: 'Bölüm 8 · Kümeleme Analizi',
   scenario: dendrogramScenario,
   mountScene: mountDendrogramScene,
   mountParams: mountDendrogramParams,

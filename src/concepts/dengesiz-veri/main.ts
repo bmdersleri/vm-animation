@@ -8,7 +8,7 @@ import { mountImbScene } from './scene';
 
 const dengesizVeriPage: ConceptPage<ImbParams> = {
   title: 'Dengesiz veri: doğruluk tuzağı, SMOTE ve sınıf ağırlığı',
-  chapter: 'Bölüm 11 · Dengesiz veri ve tuzaklar',
+  chapter: 'Bölüm 12 · Dengesiz veri ve tuzaklar',
   scenario: dengesizVeriScenario,
   mountScene: mountImbScene,
   mountParams: mountImbParams,

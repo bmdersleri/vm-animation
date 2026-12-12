@@ -7,7 +7,7 @@ import { mountDbscanScene } from './scene';
 
 export const dbscanPage: ConceptPage<DbscanParams> = {
   title: 'DBSCAN',
-  chapter: 'Bölüm 7 · Kümeleme Analizi',
+  chapter: 'Bölüm 8 · Kümeleme Analizi',
   scenario: dbscanScenario,
   mountScene: mountDbscanScene,
   mountParams: mountDbscanParams,

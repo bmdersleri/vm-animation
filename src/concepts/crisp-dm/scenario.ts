@@ -118,7 +118,7 @@ export const crispDmScenario: Scenario<CrispParams> = {
       id: 'ikinci-tur',
       title: 'İkinci tur ve yaygınlaştırma',
       term: 'yaygınlaştırma',
-      text: `Veri anlama'da tükenince soran sütunu açılır: sınav tahmini ${f(STORY.second.pred.sinav!, 2)} olur. Değerlendirme yeniden: düşüş ${pct(STORY.second.eval.reduction)}, kaçan talep ${pct(STORY.second.eval.lostShare)}; iki koşul tutar. Yaygınlaştırma kuralı: ${ruleText(orderText(STORY.second, true, 'deploy'), orderText(STORY.second, false, 'deploy'))}. İzleme dış döngüyle İş anlama'ya döner. Kural kullanılırken bozulabilir: Bölüm 14, model kayması.`,
+      text: `Veri anlama'da tükenince soran sütunu açılır: sınav tahmini ${f(STORY.second.pred.sinav!, 2)} olur. Değerlendirme yeniden: düşüş ${pct(STORY.second.eval.reduction)}, kaçan talep ${pct(STORY.second.eval.lostShare)}; iki koşul tutar. Yaygınlaştırma kuralı: ${ruleText(orderText(STORY.second, true, 'deploy'), orderText(STORY.second, false, 'deploy'))}. İzleme dış döngüyle İş anlama'ya döner. Kural kullanılırken bozulabilir: Bölüm 15, model kayması.`,
       labText:
         'Dört seçimi değiştirin: yol seçimin tek turunu izler; sızıntı açıksa değerlendirme tutsa da sahadaki sonuç tutmaz ve dış döngü uyarı rengine döner.',
       sweep: { key: 'scan', values: [1, 2, 3, 4, 5, 6, 7], intervalMs: 2200 },

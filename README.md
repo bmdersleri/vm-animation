@@ -1,6 +1,6 @@
 # VM Animasyon
 
-Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sırasında kullanılmak üzere hazırlanmış statik bir Türkçe öğretim sitesi. Yayındaki kavramlar: **k-En Yakın Komşu (k-NN)**, **Karar Ağacı**, **Naive Bayes**, **Eksik Veri ve IQR Aykırı Değer** ile **Ölçekleme ve Veri Sızıntısı**, **PCA ve t-SNE ile Boyut İndirgeme**, **Özellik Seçimi (filtre ve sarmalayıcı)**, **Karmaşıklık Matrisi ve Metrikler**, **ROC, PR ve Karar Eşiği**, **Çapraz Doğrulama ve Veri Sızıntısı**, **K-Means Döngüsü**, **k Sayısının Seçimi**, **DBSCAN**, **Hiyerarşik Kümeleme ve Dendrogram**, **Destek, Güven ve Lift**, **Apriori ve FP-Growth**, **Bootstrap ve Bagging**, **Random Forest, OOB ve Öznitelik Önemi**, **Gradyan Artırma (artıklarla düzeltme)**, **Boosting Ayarları (öğrenme oranı, erken durdurma, arama)**, **Dağılım, Ortalama–Medyan ve Çarpıklık**, **Normal Dağılım ve Standart Sapma**, **Korelasyon, Isı Haritası ve Anscombe Dörtlüsü**, **Kutu Grafiği (çeyrekler ve aykırı değerler)**, **CRISP-DM döngüsü (altı evre ve geri dönüşler)** ile **Model Kayması ve İzleme Eşiği**.
+Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sırasında kullanılmak üzere hazırlanmış statik bir Türkçe öğretim sitesi. Yayındaki kavramlar: **k-En Yakın Komşu (k-NN)**, **Karar Ağacı**, **Naive Bayes**, **Eksik Veri ve IQR Aykırı Değer** ile **Ölçekleme ve Veri Sızıntısı**, **PCA ve t-SNE ile Boyut İndirgeme**, **Özellik Seçimi (filtre ve sarmalayıcı)**, **Karmaşıklık Matrisi ve Metrikler**, **ROC, PR ve Karar Eşiği**, **Çapraz Doğrulama ve Veri Sızıntısı**, **Düzenlileştirme (ridge ve lasso katsayı yolu)**, **K-Means Döngüsü**, **k Sayısının Seçimi**, **DBSCAN**, **Hiyerarşik Kümeleme ve Dendrogram**, **Destek, Güven ve Lift**, **Apriori ve FP-Growth**, **Bootstrap ve Bagging**, **Random Forest, OOB ve Öznitelik Önemi**, **Gradyan Artırma (artıklarla düzeltme)**, **Boosting Ayarları (öğrenme oranı, erken durdurma, arama)**, **Dağılım, Ortalama–Medyan ve Çarpıklık**, **Normal Dağılım ve Standart Sapma**, **Korelasyon, Isı Haritası ve Anscombe Dörtlüsü**, **Kutu Grafiği (çeyrekler ve aykırı değerler)**, **CRISP-DM döngüsü (altı evre ve geri dönüşler)** ile **Model Kayması ve İzleme Eşiği**.
 
 İçerik, "Modern Veri Madenciliğine Giriş" kitabına (Prof. Dr. İsmail KIRBAŞ) dayanır.
 
@@ -38,6 +38,7 @@ Veri madenciliği kavramlarını adım adım animasyonlarla anlatan, ders sıras
 - Karmaşıklık matrisi: https://bmdersleri.github.io/vm-animation/karmasiklik-matrisi/
 - ROC ve karar eşiği: https://bmdersleri.github.io/vm-animation/roc-esik/
 - Çapraz doğrulama: https://bmdersleri.github.io/vm-animation/capraz-dogrulama/
+- Düzenlileştirme (ridge ve lasso katsayı yolu): https://bmdersleri.github.io/vm-animation/duzenlilestirme/
 - K-Means döngüsü: https://bmdersleri.github.io/vm-animation/k-means/
 - k sayısının seçimi: https://bmdersleri.github.io/vm-animation/k-secimi/
 
@@ -112,6 +113,7 @@ python scripts/make_onisleme_data.py
 python scripts/make_boyut_data.py
 python scripts/make_eda_data.py
 python scripts/make_degerlendirme_data.py
+python scripts/make_duzenlilestirme_data.py [csv yolu]
 python scripts/make_kmeans_data.py
 python scripts/make_dbscan_data.py
 python scripts/make_dendrogram_data.py
@@ -129,15 +131,16 @@ python scripts/make_kayma_data.py
 - `make_boyut_data.py`: PCA ve özellik seçimi sayfalarının verisini üretir (kitabın 002, 003, 004 ve 005 örnekleri): `src/concepts/pca/data/pca_data.json`, `src/concepts/ozellik-secimi/data/secim_data.json` ve `tests/fixtures/boyut_sklearn.json` referansları; t-SNE altı kez koşar; CSV gerekmez.
 - `make_eda_data.py`: Bölüm 2 sayfalarının verisini üretir (kitabın 002, 003, 004, 005 ve 006 örnekleri ile Anscombe Dörtlüsü): `src/concepts/dagilim-carpiklik/data/dagilim_data.json`, `src/concepts/kutu-grafigi/data/kutu_data.json`, `src/concepts/korelasyon-isi-haritasi/data/korelasyon_data.json` ve `tests/fixtures/eda_pandas.json` referansları; CSV gerekmez.
 - `make_degerlendirme_data.py`: Bölüm 6 sayfalarının (karmaşıklık matrisi, ROC/PR ve çapraz doğrulama) ortak verisini (`src/concepts/degerlendirme/data/degerlendirme.json`) ve `tests/fixtures/degerlendirme_sklearn.json` referanslarını üretir; Python, NumPy ve scikit-learn sürümleri dosyaya yazılır; ikinci çalıştırma fark üretmez; CSV gerekmez.
-- `make_kmeans_data.py`: Bölüm 7 sayfalarının (K-Means döngüsü ve k sayısının seçimi) ortak Iris verisini ve scikit-learn referanslarını üretir (`src/concepts/kmeans/data/`); CSV gerekmez.
+- `make_duzenlilestirme_data.py`: Bölüm 7 sayfasının katsayı yolu ve CV eğrilerini (`src/concepts/duzenlilestirme/data/yol.json`) kitabın `telco_fatura_regresyon.csv` dosyasından üretir; kitabın α değerlerini (CV en küçük hata, 1-SE, lasso eleme sırası) ve EKK katsayılarını doğrular, uyuşmazlıkta 1 koduyla çıkar; `--check` yazmadan doğrular.
+- `make_kmeans_data.py`: Bölüm 8 sayfalarının (K-Means döngüsü ve k sayısının seçimi) ortak Iris verisini ve scikit-learn referanslarını üretir (`src/concepts/kmeans/data/`); CSV gerekmez.
 - `make_dbscan_data.py`: DBSCAN sayfasının iki hilal verisini ve scikit-learn referanslarını üretir (`src/concepts/dbscan/data/`); CSV gerekmez.
 - `make_dendrogram_data.py`: Hiyerarşik kümeleme ve dendrogram sayfasının verisini ve SciPy/scikit-learn referanslarını üretir (`src/concepts/dendrogram/data/`); CSV gerekmez.
-- `make_birliktelik_data.py`: Bölüm 8 sayfalarının (destek/güven/lift ve Apriori/FP-Growth) ortak 18 fişlik sepet verisini ve mlxtend referanslarını üretir (`src/concepts/birliktelik/data/`); CSV gerekmez.
-- `make_dengesiz_data.py`: Bölüm 11 sayfalarının (dengesiz veri ve SMOTE sızıntısı) ortak verisini (`src/concepts/dengesiz/data/dengesiz.json`) ve `tests/fixtures/dengesiz_sklearn.json` referanslarını üretir; `imbalanced-learn` kurulmaz, SMOTE elle yazılmıştır. Girdisi kitabın veri kümesinin birebir kopyası olan `scripts/data/telco_churn_synthetic_severe.csv` dosyasıdır (üreticinin kendi kopyası); `--check` hiçbir şey yazmadan sapmayı denetler.
-- `make_metin_data.py`: Bölüm 12 sayfalarının (TF-IDF ve kosinüs benzerliği, duygu analizi) ortak verisini (`src/concepts/metin/data/metin.json`: kitabın kod 01-04 örnekleri ve Python'ın `random.Random(42)` ile şablonlardan ürettiği sentetik yorum külliyatı) ve `tests/fixtures/metin_sklearn.json` scikit-learn referanslarını üretir; CSV gerekmez; `--check` hiçbir şey yazmadan sapmayı denetler.
-- `make_xai_data.py`: Bölüm 13 sayfalarının (SHAP ve LIME) ortak verisini (`src/concepts/xai/data/xai.json`: kitabın kod 01 modeli ve 100 test müşterisi, ağaç koşullu beklentisiyle SHAP değerleri, LIME için 11 tohum x 5 örnek sayısı çalıştırmaları) ve `tests/fixtures/xai_shap_lime.json` scikit-learn referanslarını üretir; `shap` ve `lime` paketleri kurulmaz; CSV gerekmez; `--check` hiçbir şey yazmadan sapmayı denetler.
+- `make_birliktelik_data.py`: Bölüm 9 sayfalarının (destek/güven/lift ve Apriori/FP-Growth) ortak 18 fişlik sepet verisini ve mlxtend referanslarını üretir (`src/concepts/birliktelik/data/`); CSV gerekmez.
+- `make_dengesiz_data.py`: Bölüm 12 sayfalarının (dengesiz veri ve SMOTE sızıntısı) ortak verisini (`src/concepts/dengesiz/data/dengesiz.json`) ve `tests/fixtures/dengesiz_sklearn.json` referanslarını üretir; `imbalanced-learn` kurulmaz, SMOTE elle yazılmıştır. Girdisi kitabın veri kümesinin birebir kopyası olan `scripts/data/telco_churn_synthetic_severe.csv` dosyasıdır (üreticinin kendi kopyası); `--check` hiçbir şey yazmadan sapmayı denetler.
+- `make_metin_data.py`: Bölüm 13 sayfalarının (TF-IDF ve kosinüs benzerliği, duygu analizi) ortak verisini (`src/concepts/metin/data/metin.json`: kitabın kod 01-04 örnekleri ve Python'ın `random.Random(42)` ile şablonlardan ürettiği sentetik yorum külliyatı) ve `tests/fixtures/metin_sklearn.json` scikit-learn referanslarını üretir; CSV gerekmez; `--check` hiçbir şey yazmadan sapmayı denetler.
+- `make_xai_data.py`: Bölüm 14 sayfalarının (SHAP ve LIME) ortak verisini (`src/concepts/xai/data/xai.json`: kitabın kod 01 modeli ve 100 test müşterisi, ağaç koşullu beklentisiyle SHAP değerleri, LIME için 11 tohum x 5 örnek sayısı çalıştırmaları) ve `tests/fixtures/xai_shap_lime.json` scikit-learn referanslarını üretir; `shap` ve `lime` paketleri kurulmaz; CSV gerekmez; `--check` hiçbir şey yazmadan sapmayı denetler.
 - `make_crisp_data.py`: Bölüm 1 kafe verisini (`src/concepts/crisp-dm/data/crisp.json`: kitabın pandas sayıları, 70 günlük kafe tablosu, 32 hücrelik seçim ızgarası) ve pandas/scikit-learn referansını (`tests/fixtures/crisp_pandas.json`) üretir; CSV gerektirmez; `--check` yazmadan doğrular.
-- `make_kayma_data.py`: Bölüm 14 kayma verisini (`src/concepts/model-kaymasi/data/kayma.json`: beş senaryo x 24 ay, PSI, referans lojistik model) ve scikit-learn referansını (`tests/fixtures/kayma_sklearn.json`) üretir; CSV gerektirmez; `--check` yazmadan doğrular.
+- `make_kayma_data.py`: Bölüm 15 kayma verisini (`src/concepts/model-kaymasi/data/kayma.json`: beş senaryo x 24 ay, PSI, referans lojistik model) ve scikit-learn referansını (`tests/fixtures/kayma_sklearn.json`) üretir; CSV gerektirmez; `--check` yazmadan doğrular.
 
 ## Yeni kavram ekleme
 
